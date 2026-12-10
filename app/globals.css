@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f3f5f6; --foreground: #14201c; --card: #ffffff; --card-foreground: #14201c;
+  --primary: #0f7a5a; --primary-foreground: #ffffff; --secondary: #e4efec; --secondary-foreground: #12352a;
+  --muted: #e8ecee; --muted-foreground: #4c5b57; --accent: #e4efec; --accent-foreground: #12352a;
+  --destructive: #b42318; --border: #d8dfe0; --input: #c3ced0; --ring: #1d6fc4; --blu: #1d6fc4;
+  --serie-1: #2a78d6; --serie-2: #eb6834;
+}
+.dark {
+  --background: #0c1214; --foreground: #eef4f2; --card: #151d20; --card-foreground: #eef4f2;
+  --primary: #3fcf9c; --primary-foreground: #04231a; --secondary: #1f2d2c; --secondary-foreground: #d6efe6;
+  --muted: #1f282b; --muted-foreground: #9fb2ad; --accent: #1f2d2c; --accent-foreground: #d6efe6;
+  --destructive: #f97066; --border: #263235; --input: #35454a; --ring: #6cb2f0; --blu: #6cb2f0;
+  --serie-1: #3987e5; --serie-2: #d95926;
+}
+
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive); --color-border: var(--border); --color-input: var(--input);
+  --color-ring: var(--ring); --color-blu: var(--blu);
+}
+
+body { background: var(--background); color: var(--foreground); font-family: system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+* { border-color: var(--border); }
+
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } }
+.entra { animation: entra .25s ease-out; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
