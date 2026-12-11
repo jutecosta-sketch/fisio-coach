@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { Home, LineChart, ListChecks, PersonStanding, UserRound } from 'lucide-react';
 import { FornitoreArchivio, useArchivio } from '@/lib/archivio';
+import { nativo } from '@/lib/dispositivo';
 import { cn } from '@/lib/utils';
 import { Promemoria } from './Promemoria';
 import './Installa';
@@ -33,7 +34,7 @@ function Contenuto({ children }: { children: React.ReactNode }) {
 export function Guscio({ children }: { children: React.ReactNode }) {
   const percorso = usePathname();
   useEffect(() => {
-    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
+    if (process.env.NODE_ENV === 'production' && !nativo() && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register(`${process.env.NEXT_PUBLIC_BASE_PATH}/sw.js`).catch(() => {});
     }
   }, []);

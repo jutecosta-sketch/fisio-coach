@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { nativo } from '@/lib/dispositivo';
 import { Sezione } from './base';
 
 type Richiesta = Event & { prompt: () => Promise<void> };
@@ -23,7 +24,7 @@ export function Installa() {
     addEventListener('installabile', aggiorna);
     return () => removeEventListener('installabile', aggiorna);
   }, []);
-  if (matchMedia('(display-mode: standalone)').matches) return null;
+  if (nativo() || matchMedia('(display-mode: standalone)').matches) return null;
   return (
     <Sezione titolo="Installa sul telefono">
       {pronta ? (

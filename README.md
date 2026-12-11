@@ -21,6 +21,7 @@ Poi apri http://localhost:3000. In modalità sviluppo l'uso offline è disattiva
 |---|---|
 | `npm test` | controlla dati, calcoli e regole |
 | `npm run build` | crea il sito in `out/` con il service worker |
+| `npm run build:apk` | prepara il progetto Android in `android/` |
 | `npm start` | serve `out/` su http://localhost:3000 (qui funziona anche offline) |
 
 ## Installarla sul telefono
@@ -34,9 +35,27 @@ Il telefono richiede un indirizzo **https**. Il modo gratuito è GitHub Pages:
 
 Il sito è pubblico, ma i tuoi dati non vengono caricati: restano nel telefono.
 
+## APK per Android
+
+La PWA si installa già dal browser. L'APK serve se vuoi un file da installare e i promemoria **anche ad app chiusa**.
+
+GitHub lo compila a ogni push (workflow **Crea APK Android**) e lo mette nelle **Releases**. Per poterlo aggiornare
+senza reinstallare, prima del push aggiungi in **Settings → Secrets and variables → Actions**:
+
+| Secret | Valore |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | contenuto del file della chiave in base64 |
+| `ANDROID_KEYSTORE_PASSWORD` | password della chiave (alias `rotta`, la stessa dell'app Rotta) |
+
+Senza questi due valori esce solo `fisio-coach-prova.apk`, firmato con una chiave temporanea: per aggiornarlo va
+disinstallato, perdendo i dati (esporta prima il backup). La chiave non va mai messa nel repository.
+
+PWA e APK hanno **dati separati**: per passare dall'una all'altro usa Esporta e Importa backup.
+
 ## Limiti da sapere
 
-- **Promemoria:** arrivano solo ad app aperta o in secondo piano. Ad app chiusa servirebbe un server.
+- **Promemoria:** nel browser e nella PWA arrivano solo ad app aperta o in secondo piano; nell’APK anche ad app chiusa,
+  eventualmente con qualche minuto di ritardo.
 - **Video:** di base il pulsante apre una ricerca su YouTube (serve internet). Per usare un video preciso incolla il
   collegamento nella scheda dell'esercizio, oppure mettilo in `data/video.json`: compaiono miniatura e anteprima.
 - **Dati:** se cancelli i dati del browser li perdi. Esporta ogni tanto il backup da **Impostazioni**.
@@ -51,6 +70,7 @@ components/   guscio con menu, corpo SVG, grafici, video, promemoria; ui/ = shad
 data/         esercizi (57), routine (18), programmi (10), percorsi (18), zone (27), video.json
 lib/          tipi, salvataggio e backup, calcoli, regole dei consigli, test
 public/       manifest e icone
+android/      progetto per l’APK (Capacitor)
 scripts/      icone, service worker, server locale
 ```
 

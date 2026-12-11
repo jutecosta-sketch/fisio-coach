@@ -7,9 +7,16 @@
     "dev": "next dev",
     "build": "next build && node scripts/service-worker.mjs",
     "start": "node scripts/server.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:apk": "npm run build && cap sync android"
   },
   "dependencies": {
+    "@capacitor-community/keep-awake": "^8.0.1",
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",
@@ -22,6 +29,7 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",

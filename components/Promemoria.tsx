@@ -3,19 +3,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useArchivio } from '@/lib/archivio';
-
-export async function notifica(testo: string) {
-  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-  const reg = await navigator.serviceWorker?.getRegistration();
-  if (reg) await reg.showNotification('Fisio Coach', { body: testo, tag: testo });
-  else new Notification('Fisio Coach', { body: testo, tag: testo });
-}
+import { nativo, notifica, programmaPromemoria } from '@/lib/dispositivo';
 
 /** Controlla i promemoria mentre l'app è aperta (anche in secondo piano). */
 export function Promemoria() {
   const { stato } = useArchivio();
   const [avviso, setAvviso] = useState('');
   const ultimo = useRef(new Map<string, number>());
+
+  useEffect(() => {
+    if (nativo()) void programmaPromemoria(stato.promemoria, stato.dalle, stato.alle);
+  }, [stato.promemoria, stato.dalle, stato.alle]);
 
   useEffect(() => {
     const attivi = stato.promemoria.filter((p) => p.attivo);
@@ -29,7 +27,7 @@ export function Promemoria() {
         if (Date.now() - ultimo.current.get(p.id)! < p.ogni * 60_000) continue;
         ultimo.current.set(p.id, Date.now());
         setAvviso(p.testo);
-        notifica(p.testo).catch(() => {});
+        if (!nativo()) notifica(p.testo).catch(() => {}); // nell'APK ci pensa Android
       }
     }, 20_000);
     return () => clearInterval(t);

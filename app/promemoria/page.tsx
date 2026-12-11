@@ -1,29 +1,36 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pagina, Scelte, Sezione } from '@/components/base';
-import { notifica } from '@/components/Promemoria';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { useArchivio } from '@/lib/archivio';
+import { nativo, notifica, permessoNotifiche, programmaPromemoria } from '@/lib/dispositivo';
 
 const INTERVALLI = ['30', '45', '60', '90', '120', '180'];
 
 export default function PaginaPromemoria() {
   const { stato, aggiorna } = useArchivio();
-  const [permesso, setPermesso] = useState<string>(() => (typeof Notification === 'undefined' ? 'assente' : Notification.permission));
+  const [permesso, setPermesso] = useState('');
+  useEffect(() => { permessoNotifiche().then(setPermesso); }, []);
+  const consenti = async () => {
+    setPermesso(await permessoNotifiche(true));
+    if (nativo()) await programmaPromemoria(stato.promemoria, stato.dalle, stato.alle);
+  };
   const cambia = (id: string, p: { attivo?: boolean; ogni?: number }) => aggiorna((s) => ({ promemoria: s.promemoria.map((x) => (x.id === id ? { ...x, ...p } : x)) }));
   return (
     <Pagina titolo="Promemoria">
       <Sezione titolo="Notifiche">
         <p className="text-sm text-muted-foreground">
-          Funzionano finché l’app è aperta, anche in secondo piano. Se la chiudi, o il telefono la sospende, non arrivano: per orari sicuri usa anche la sveglia del telefono. Su iPhone serve prima aggiungere l’app alla schermata Home.
+          {nativo()
+            ? 'Arrivano anche ad app chiusa, ogni giorno nella fascia scelta. Android può ritardarle di qualche minuto per risparmiare batteria.'
+            : 'Funzionano finché l’app è aperta, anche in secondo piano. Se la chiudi, o il telefono la sospende, non arrivano: per orari sicuri usa anche la sveglia del telefono. Su iPhone serve prima aggiungere l’app alla schermata Home.'}
         </p>
         {permesso === 'granted' ? (
           <Button variant="outline" onClick={() => notifica('Le notifiche funzionano')}>Invia una prova</Button>
         ) : permesso === 'default' ? (
-          <Button onClick={() => Notification.requestPermission().then(setPermesso)}>Consenti le notifiche</Button>
+          <Button onClick={consenti}>Consenti le notifiche</Button>
         ) : (
           <p>{permesso === 'denied' ? 'Notifiche bloccate: riattivale dalle impostazioni del browser.' : 'Questo browser non supporta le notifiche.'} Vedrai comunque l’avviso dentro l’app.</p>
         )}

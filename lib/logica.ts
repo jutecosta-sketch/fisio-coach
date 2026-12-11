@@ -112,3 +112,11 @@ export function statistiche(stato: Pick<Stato, 'dolori' | 'sessioni'>, fine = og
     primaDopo: stato.sessioni.slice(-12).map((s) => ({ giorno: s.data.slice(5).split('-').reverse().join('/'), prima: s.dolorePrima, dopo: s.doloreDopo })),
   };
 }
+
+/** Orari della giornata per un promemoria che si ripete dentro la fascia scelta. */
+export function orariPromemoria(dalle: string, alle: string, ogni: number) {
+  const minuti = (x: string) => Number(x.slice(0, 2)) * 60 + Number(x.slice(3, 5));
+  const orari: { hour: number; minute: number }[] = [];
+  for (let m = minuti(dalle) + ogni; ogni > 0 && m <= minuti(alle); m += ogni) orari.push({ hour: Math.floor(m / 60), minute: m % 60 });
+  return orari;
+}

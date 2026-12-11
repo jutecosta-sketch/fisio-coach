@@ -5,7 +5,7 @@ import { PROGRAMMI } from '@/data/programmi';
 import { PERCORSI } from '@/data/percorsi';
 import { ZONE } from '@/data/zone';
 import video from '@/data/video.json';
-import { avanzamento, bmi, doloreMedio, serie, sposta } from './logica';
+import { avanzamento, bmi, doloreMedio, orariPromemoria, serie, sposta } from './logica';
 import { consigli, contestoDa } from './regole';
 import { STATO_INIZIALE, leggiStato } from './archivio';
 import type { Stato } from './tipi';
@@ -83,5 +83,12 @@ describe('regole e salvataggio', () => {
   it('rifiuta file estranei e accetta i propri', () => {
     expect(() => leggiStato('{"a":1}')).toThrow();
     expect(leggiStato(JSON.stringify(stato)).dolori).toHaveLength(1);
+  });
+});
+
+describe('promemoria nell’APK', () => {
+  it('orari dentro la fascia', () => {
+    expect(orariPromemoria('09:00', '12:00', 90)).toEqual([{ hour: 10, minute: 30 }, { hour: 12, minute: 0 }]);
+    expect(orariPromemoria('18:00', '09:00', 60)).toEqual([]);
   });
 });

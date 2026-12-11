@@ -5,3 +5,7 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 fisio-coach-*.json
+*.p12
+*.jks
+*.keystore
+*.p12.base64.txt

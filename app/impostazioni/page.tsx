@@ -5,6 +5,7 @@ import { Pagina, Scelte, Sezione } from '@/components/base';
 import { Installa } from '@/components/Installa';
 import { Button } from '@/components/ui/button';
 import { STATO_INIZIALE, leggiStato, useArchivio } from '@/lib/archivio';
+import { salvaFile } from '@/lib/dispositivo';
 import { oggi } from '@/lib/logica';
 
 export default function Impostazioni() {
@@ -12,11 +13,7 @@ export default function Impostazioni() {
   const [messaggio, setMessaggio] = useState('');
 
   const esporta = () => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(stato)], { type: 'application/json' }));
-    a.download = `fisio-coach-${oggi()}.json`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    salvaFile(`fisio-coach-${oggi()}.json`, JSON.stringify(stato)).catch(() => setMessaggio('Esportazione annullata o non riuscita.'));
   };
   const importa = async (file?: File) => {
     if (!file) return;
