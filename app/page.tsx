@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Bell, BookOpen, Dumbbell, Flame, Monitor, Route, Settings, Target } from 'lucide-react';
-import { Pagina, Sezione, Voce } from '@/components/base';
+import { Avviso, Pagina, Sezione, Voce } from '@/components/base';
 import { Button } from '@/components/ui/button';
 import { useArchivio } from '@/lib/archivio';
 import { doloreMedio, minutiRoutine, oggi, serie, sposta, tutteLeRoutine } from '@/lib/logica';
@@ -89,7 +89,7 @@ export default function Home() {
       <div className="grid gap-2">
         {MENU.map(([href, nome, Icona]) => <Voce key={href} href={href} titolo={nome} icona={<Icona className="size-6 text-primary" />} />)}
       </div>
-      <p className="text-xs text-muted-foreground">I contenuti sono informativi e non sostituiscono il parere di un medico o fisioterapista.</p>
+      <Avviso />
     </Pagina>
   );
 }

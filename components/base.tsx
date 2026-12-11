@@ -101,3 +101,10 @@ export function Dettaglio({ children }: { children: (id: string) => React.ReactN
 }
 
 export const NonTrovato = () => <Pagina titolo="Non trovato" sotto="Questo contenuto non esiste più.">{null}</Pagina>;
+
+export const Avviso = () => (
+  <p role="note" className="rounded-xl border p-3 text-sm text-muted-foreground">
+    <strong className="text-foreground">Solo per uso personale.</strong> Non è un dispositivo medico, non fa diagnosi e
+    i contenuti non sono validati da un professionista. Se il dolore è forte o dura, rivolgiti a un medico o fisioterapista.
+  </p>
+);

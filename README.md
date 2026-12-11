@@ -3,6 +3,8 @@
 App personale per il dolore muscolare e la postura: mappa del dolore, esercizi, routine guidate, diario e grafici.
 Tutti i dati restano sul dispositivo (`localStorage`). Nessun account, nessun server, nessun costo.
 
+> **Progetto per uso personale. Non è un dispositivo medico** e non va usato per diagnosi o cure.
+>
 > Le indicazioni sono **informative**: non sono una diagnosi e non sostituiscono medico o fisioterapista.
 > Esercizi, tempi di recupero e consigli sono stati scritti per questa app e non sono stati validati da un professionista.
 

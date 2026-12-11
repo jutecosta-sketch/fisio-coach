@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Pagina, Scelte, Sezione } from '@/components/base';
+import { Avviso, Pagina, Scelte, Sezione } from '@/components/base';
 import { Installa } from '@/components/Installa';
 import { Button } from '@/components/ui/button';
 import { STATO_INIZIALE, leggiStato, useArchivio } from '@/lib/archivio';
@@ -44,6 +44,7 @@ export default function Impostazioni() {
       <Sezione titolo="Cancella tutto">
         <Button variant="destructive" onClick={() => confirm('Cancellare TUTTI i dati? Non si può annullare.') && aggiorna(() => STATO_INIZIALE)}>Cancella i miei dati</Button>
       </Sezione>
+      <Avviso />
     </Pagina>
   );
 }

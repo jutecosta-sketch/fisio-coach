@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Livello, Pagina, Scelte, Sezione } from '@/components/base';
+import { Avviso, Livello, Pagina, Scelte, Sezione } from '@/components/base';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -68,6 +68,7 @@ export default function Questionario() {
 
   return (
     <Pagina titolo="Valutazione" sotto="Serve a scegliere cosa proporti. Resta sul tuo dispositivo.">
+      <Avviso />
       <Sezione titolo="Dove senti dolore?">
         <Scelte valori={ZONE.map((z) => z.id)} scelto={v.zone} etichetta={(z) => zonaDa(z).nome}
           onScelta={(z) => cambia({ zone: v.zone.includes(z) ? v.zone.filter((x) => x !== z) : [...v.zone, z] })} />
