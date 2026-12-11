@@ -1,20 +1,21 @@
 'use client';
 
 import Link from 'next/link';
+import { ExternalLink } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Dettaglio, Livello, NonTrovato, Pagina, Sezione } from '@/components/base';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Textarea } from '@/components/ui/textarea';
 import { esercizioDa } from '@/data/esercizi';
-import { useArchivio } from '@/lib/archivio';
+import { linkVideo, useArchivio } from '@/lib/archivio';
 import { useSchermoAcceso, vibra } from '@/lib/dispositivo';
 import { oggi, tutteLeRoutine } from '@/lib/logica';
 import { nuovoId } from '@/lib/utils';
 import type { Routine } from '@/lib/tipi';
 
 function Esecuzione({ routine }: { routine: Routine }) {
-  const { aggiorna } = useArchivio();
+  const { stato, aggiorna } = useArchivio();
   const [fase, setFase] = useState<'prima' | 'esercizi' | 'dopo' | 'fine'>('prima');
   const [prima, setPrima] = useState(5);
   const [dopo, setDopo] = useState(5);
@@ -85,6 +86,9 @@ function Esecuzione({ routine }: { routine: Routine }) {
             setScadenza(Date.now() + r * 1000);
           }}>{scadenza ? 'Pausa' : resta === esercizio.durata ? 'Avvia il timer' : resta ? 'Riprendi' : 'Ripeti il timer'}</Button>
         </Sezione>
+        <Button asChild variant="outline" className="w-full">
+          <a href={linkVideo(stato, esercizio)} target="_blank" rel="noreferrer"><ExternalLink /> Guarda il video su YouTube</a>
+        </Button>
         <Sezione><ol className="list-decimal space-y-2 pl-5">{esercizio.passi.map((p) => <li key={p}>{p}</li>)}</ol></Sezione>
         <div className="grid grid-cols-2 gap-3">
           <Button size="lg" variant="outline" onClick={() => avanti(false)}>Salta</Button>
